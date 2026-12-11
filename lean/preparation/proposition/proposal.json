@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Work in $\\mathbb{F}_2[x]$ and set $M_1=x^2+x+1$. For a nonzero polynomial $S$, let $v_x(S)$ and $v_{x+1}(S)$ be the multiplicities of the factors $x$ and $x+1$. Its odd part is\n$$\n\\operatorname{odd}(S)=\\frac{S}{x^{v_x(S)}(x+1)^{v_{x+1}(S)}}.\n$$",
+      "id": "binary-polynomial-ring-and-odd-part",
+      "lean_fragment": "let X : Polynomial (ZMod 2) := Polynomial.X\n  let M₁ : Polynomial (ZMod 2) := X ^ 2 + X + 1\n  let oddPart := fun S : Polynomial (ZMod 2) =>\n    S.divByMonic (X ^ S.rootMultiplicity 0 * (X - Polynomial.C 1) ^ S.rootMultiplicity 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a nonzero starting polynomial $A$, put $A_0=A$ and $A_1=\\operatorname{odd}(A)$. For every $k\\ge 1$, set\n$$\nA_{2k}=1+M_1 A_{2k-1},\\qquad A_{2k+1}=\\operatorname{odd}(A_{2k}).\n$$",
+      "id": "initial-term-and-odd-step",
+      "lean_fragment": "let oddAt := fun k : ℕ =>\n      Nat.rec (motive := fun _ => Polynomial (ZMod 2))\n        (oddPart A) (fun _ F => oddPart (1 + M₁ * F)) k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The coefficients are in $\\mathbb{F}_2$. The parameters $r$ and $j$ are integers with $r\\ge 1$ and $0\\le j\\le 2^{r-1}-1$. The starting polynomial is $A=M_1^{2^r-j}+1$.",
+      "id": "integer-interval-and-starting-power",
+      "lean_fragment": "∀ r j : ℕ, 1 ≤ r → j < 2 ^ (r - 1) →\n    let A : Polynomial (ZMod 2) := M₁ ^ (2 ^ r - j) + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The length of the odd subsequence is the number of terms from $A_1$ through the first occurrence of $1$, including that occurrence.\n\nProve that for every pair of integers $r\\ge 1$ and $0\\le j\\le 2^{r-1}-1$, the odd subsequence starting from $A=M_1^{2^r-j}+1$ has length $j+1$.",
+      "id": "first-hit-and-exact-length",
+      "lean_fragment": "oddAt j = 1 ∧ ∀ k : ℕ, k < j → oddAt k ≠ 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d7d577677cce6d7c624a90643089f0024f168831",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement defines the binary polynomial recurrence and expresses exact length by requiring the orbit to reach one at the prescribed index and to avoid one at every earlier index.",
+      "credit": "Luis H. Gallardo and Olivier Rahavandrainy proposed Conjecture 3.1 in the first arXiv version of A variant of Collatz’s Conjecture over Binary Polynomials, dated 8 October 2025. Their paper establishes eventual stabilization, computes the initial odd part for this family and tabulates eight examples.",
+      "motivation": "The authors use computations to predict the number of odd terms through the first occurrence of one in the binary polynomial Collatz orbit. For this family the predicted index is the difference between the smallest power of two at least as large as the exponent and the exponent itself.",
+      "statement": "Work in $\\mathbb{F}_2[x]$ and set $M_1=x^2+x+1$. For a nonzero polynomial $S$, let $v_x(S)$ and $v_{x+1}(S)$ be the multiplicities of the factors $x$ and $x+1$. Its odd part is\n$$\n\\operatorname{odd}(S)=\\frac{S}{x^{v_x(S)}(x+1)^{v_{x+1}(S)}}.\n$$\nFor a nonzero starting polynomial $A$, put $A_0=A$ and $A_1=\\operatorname{odd}(A)$. For every $k\\ge 1$, set\n$$\nA_{2k}=1+M_1 A_{2k-1},\\qquad A_{2k+1}=\\operatorname{odd}(A_{2k}).\n$$\nThe length of the odd subsequence is the number of terms from $A_1$ through the first occurrence of $1$, including that occurrence.\n\nProve that for every pair of integers $r\\ge 1$ and $0\\le j\\le 2^{r-1}-1$, the odd subsequence starting from $A=M_1^{2^r-j}+1$ has length $j+1$.",
+      "title": "Gallardo–Rahavandrainy Conjecture 3.1 on exact binary polynomial Collatz lengths"
+    },
+    "zh": {
+      "contribution": "Lean 陈述定义二元多项式的奇部与递推，并同时要求在指定下标到达常数一、在每个更早下标均未到达，从而刻画确切长度。",
+      "credit": "Luis H. Gallardo 和 Olivier Rahavandrainy 在 2025 年 10 月 8 日发布的论文首版中提出猜想 3.1。论文证明轨道最终稳定，计算了这一幂族的初始奇部，并列出八个算例。",
+      "motivation": "作者根据计算预测这族二元多项式的 Collatz 奇子序列首次到达常数一时的项数，并计入首次到达的一项。预测的下标取决于指数与不小于它的最小二的幂之间的差。",
+      "statement": "在 $\\mathbb{F}_2[x]$ 中令 $M_1=x^2+x+1$。对任意非零多项式 $S$，用 $v_x(S)$ 和 $v_{x+1}(S)$ 分别表示线性因子 $x$ 和 $x+1$ 的重数。定义 $S$ 的奇部为\n$$\n\\operatorname{odd}(S)=\\frac{S}{x^{v_x(S)}(x+1)^{v_{x+1}(S)}}.\n$$\n给定非零起始多项式 $A$，令 $A_0=A$，$A_1=\\operatorname{odd}(A)$。对每个 $k\\ge 1$，令\n$$\nA_{2k}=1+M_1 A_{2k-1},\\qquad A_{2k+1}=\\operatorname{odd}(A_{2k}).\n$$\n奇子序列的长度是从 $A_1$ 到首次出现 $1$ 为止的项数，计入该项。\n\n证明对任意整数 $r\\ge 1$ 和 $0\\le j\\le 2^{r-1}-1$，从 $A=M_1^{2^r-j}+1$ 出发的奇子序列恰有 $j+1$ 项。",
+      "title": "Gallardo–Rahavandrainy 关于二元多项式 Collatz 奇子序列确切长度的猜想 3.1"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-015905-982E-GallardoRahavandrainyExactCollatzPowerLengths",
+  "review_scope": {
+    "boundary_cases": "At the least positive interval index there is only the zero offset. At zero offset the initial odd part is tested and the earlier-index condition has no instances.",
+    "correspondence": {
+      "conclusion": "The odd term at index j is one and every earlier odd term differs from one. This gives the specified length of one more than j.",
+      "correspondence": "The first odd term has zero-based index zero in Lean. In the paper, the odd term at Lean index k has subscript twice k plus one.",
+      "definitions": "The multiplier and the two monic linear factors are identical to the ones on pages three and four. Natural recursion records the odd terms by computing one even update internally.",
+      "hypotheses": "The interval for the offset is inclusive in the paper and gives a strict bound one greater in Lean. The imposed lower bounds allow both integer parameters to be represented by naturals.",
+      "reviewer": "site-review-oHhgTIiR4JniVYz3gT3J1W_jDxDrpFGP96Nq0FHxCrc",
+      "scope": "The claim covers every exponent in the paper’s specified power family and asserts exact first occurrence. Section 3.1 gives examples and is the original statement by the two named authors.",
+      "source_statement": "The complete source is Conjecture 3.1 in Section 3.1, page nine, of arXiv version one, read with the definitions on pages three and four."
+    },
+    "dependencies": "Mathlib supplies polynomials, monic division, root multiplicity and natural recursion. The interpretation of the odd sequence uses Section 1, Corollary 2.9 and the table in Section 3.1.",
+    "domains": "All polynomials are over the two-element field. The parameters and recursion indices use natural numbers, and the inputs to the paper’s odd-part operation are nonzero.",
+    "nonvacuity": "There is an admissible zero offset for each positive interval index. All starting exponents are at least two and the monic top term remains after adding one.",
+    "preparer": "site-publication-d7d577677cce6d7c624a90643089f0024f168831",
+    "reviewer": "site-review-oHhgTIiR4JniVYz3gT3J1W_jDxDrpFGP96Nq0FHxCrc",
+    "source_sha256": "71f5027627fa91e1d62bf78101d557711204dc40c87e51ab4eb1fad8baa6e592",
+    "target_digest": "0aeaa1ce2c4e473bdcef5039c581fd838f49a67c676287dec99338fa65d04989"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Luis H. Gallardo",
+      "Olivier Rahavandrainy"
+    ],
+    "locator": "Section 3.1, Conjecture 3.1, page 9. Section 1, pages 3–4, defines the recurrence, and the examples on page 9 specify the length convention.",
+    "path": "README.md",
+    "prior_credit": "Gallardo and Rahavandrainy prove eventual stabilization in Theorem 1.2 and describe the finite odd subsequence in Corollary 2.9. In Section 3.1 they compute the initial odd part for the power family and tabulate eight examples for the exact length conjecture.",
+    "revision": "d7d577677cce6d7c624a90643089f0024f168831",
+    "sha256": "71f5027627fa91e1d62bf78101d557711204dc40c87e51ab4eb1fad8baa6e592"
+  },
+  "source_digest": "71f5027627fa91e1d62bf78101d557711204dc40c87e51ab4eb1fad8baa6e592",
+  "sources": {
+    "README.md": {
+      "sha256": "71f5027627fa91e1d62bf78101d557711204dc40c87e51ab4eb1fad8baa6e592"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let X : Polynomial (ZMod 2) := Polynomial.X\n  let M₁ : Polynomial (ZMod 2) := X ^ 2 + X + 1\n  let oddPart := fun S : Polynomial (ZMod 2) =>\n    S.divByMonic (X ^ S.rootMultiplicity 0 * (X - Polynomial.C 1) ^ S.rootMultiplicity 1)\n  ∀ r j : ℕ, 1 ≤ r → j < 2 ^ (r - 1) →\n    let A : Polynomial (ZMod 2) := M₁ ^ (2 ^ r - j) + 1\n    let oddAt := fun k : ℕ =>\n      Nat.rec (motive := fun _ => Polynomial (ZMod 2))\n        (oddPart A) (fun _ F => oddPart (1 + M₁ * F)) k\n    oddAt j = 1 ∧ ∀ k : ℕ, k < j → oddAt k ≠ 1\n",
+    "state": "preparing",
+    "target_digest": "0aeaa1ce2c4e473bdcef5039c581fd838f49a67c676287dec99338fa65d04989"
+  },
+  "target_id": "proposition"
+}
