@@ -24,6 +24,30 @@
           "value": "该猜想给出这一幂族的每个多项式到达一所需的奇项数。指数与不小于它的最小二的幂之差，决定了首次到达常数多项式一的下标。"
         }
       },
+      "review": {
+        "boundary_cases": "At the least positive interval index there is only the zero offset. At zero offset the initial odd part is tested and the earlier-index condition has no instances.",
+        "correspondence": {
+          "conclusion": "The odd term at index j is one and every earlier odd term differs from one. This gives the specified length of one more than j.",
+          "correspondence": "The first odd term has zero-based index zero in Lean. In the paper, the odd term at Lean index k has subscript twice k plus one.",
+          "definitions": "The multiplier and the two monic linear factors are identical to the ones on pages three and four. Natural recursion records the odd terms by computing one even update internally.",
+          "hypotheses": "The interval for the offset is inclusive in the paper and gives a strict bound one greater in Lean. The imposed lower bounds allow both integer parameters to be represented by naturals.",
+          "reviewer": "site-review-oHhgTIiR4JniVYz3gT3J1W_jDxDrpFGP96Nq0FHxCrc",
+          "scope": "The claim covers every exponent in the paper’s specified power family and asserts exact first occurrence. Section 3.1 gives examples and is the original statement by the two named authors.",
+          "source_statement": "The complete source is Conjecture 3.1 in Section 3.1, page nine, of arXiv version one, read with the definitions on pages three and four."
+        },
+        "dependencies": "Mathlib supplies polynomials, monic division, root multiplicity and natural recursion. The interpretation of the odd sequence uses Section 1, Corollary 2.9 and the table in Section 3.1.",
+        "domains": "All polynomials are over the two-element field. The parameters and recursion indices use natural numbers, and the inputs to the paper’s odd-part operation are nonzero.",
+        "evidence": {
+          "audit_sha256": "a671ccb80e8b769df43c0bfdd604fb79cf14bf405f0378d05a5169c82789276d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "babbebfa3dab5c75d47a2b8429a4c141246571493d2c63355af0a75348f55fe7"
+        },
+        "nonvacuity": "There is an admissible zero offset for each positive interval index. All starting exponents are at least two and the monic top term remains after adding one.",
+        "preparer": "site-publication-d7d577677cce6d7c624a90643089f0024f168831",
+        "reviewer": "site-review-oHhgTIiR4JniVYz3gT3J1W_jDxDrpFGP96Nq0FHxCrc",
+        "source_sha256": "71f5027627fa91e1d62bf78101d557711204dc40c87e51ab4eb1fad8baa6e592",
+        "target_digest": "0aeaa1ce2c4e473bdcef5039c581fd838f49a67c676287dec99338fa65d04989"
+      },
       "source": {
         "authors": [
           "Luis H. Gallardo",
@@ -35,7 +59,7 @@
         "revision": "d7d577677cce6d7c624a90643089f0024f168831",
         "sha256": "71f5027627fa91e1d62bf78101d557711204dc40c87e51ab4eb1fad8baa6e592"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0aeaa1ce2c4e473bdcef5039c581fd838f49a67c676287dec99338fa65d04989"
     }
   }

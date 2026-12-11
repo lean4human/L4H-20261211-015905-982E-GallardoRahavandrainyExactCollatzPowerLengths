@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A missing linear factor has multiplicity zero. The odd part of the constant polynomial one is one because both multiplicities vanish.",
+      "clause": "binary-polynomial-ring-and-odd-part",
+      "conclusion": "The product of the two monic powers divides S exactly. The indicated divByMonic quotient removes all copies of both linear factors and is odd.",
+      "definitions": "ZMod 2 is the two-element field. Root multiplicities at zero and one are the exponents of X and X minus one, and X minus one equals X plus one in this field.",
+      "dependencies": "The construction uses Mathlib polynomials, root multiplicity and division by a monic polynomial. The paper gives the valuation identities on pages three and four.",
+      "hypotheses": "The source defines the valuations on nonzero inputs. The initial polynomial has positive degree, and each later numerator contains a nonzero leading term.",
+      "nonvacuity": "The factors are distinct and have evaluation roots zero and one. The smallest permitted initial polynomial is the square of their product.",
+      "quantifiers": "The source defines the odd part of every nonzero binary polynomial S. Lean uses that operation locally on each input of the frozen orbit.",
+      "scope_and_credit": "Gallardo and Rahavandrainy define the multiplier and oddness in Section 1 of arXiv version one. The Lean definitions represent those objects in characteristic two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero branch represents the source term with subscript one. At the first successor the recursion takes the odd part of the source term with subscript two.",
+      "clause": "initial-term-and-odd-step",
+      "conclusion": "At zero-based index k the Lean recursion is the source odd term with subscript twice k plus one. The even term is the internal numerator of the successor step.",
+      "definitions": "The zero branch takes the odd part of the initial polynomial. The successor branch first multiplies the preceding odd term and adds one, then takes the odd part.",
+      "dependencies": "The step uses the same multiplier and monic quotient as the preceding clause. Natural recursion provides the base and successor equations.",
+      "hypotheses": "The starting polynomial is nonzero. Removing its linear factors leaves a nonzero odd term, and the multiplier is monic quadratic so the next numerator is nonzero.",
+      "nonvacuity": "The recurrence is defined at every step. For the constant one, the next numerator is the product of the linear factors at zero and one, so its odd part is again one.",
+      "quantifiers": "The source updates each even and following odd term for every positive integer k. Natural recursion enumerates the odd terms at every zero-based index.",
+      "scope_and_credit": "The recurrence comes from Gallardo and Rahavandrainy on page four. The target uses it to measure the odd subsequence of Conjecture 3.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At r equal to one the only offset is zero and the exponent is two. At the largest offset the exponent is one more than the preceding power of two.",
+      "clause": "integer-interval-and-starting-power",
+      "conclusion": "The hypotheses select exactly the exponents strictly above the preceding power of two and at most the current one. The Lean expression therefore forms the same starting family.",
+      "definitions": "The exponent is the power of two indexed by r, less the offset j. The starting polynomial adds one outside the power of the multiplier.",
+      "dependencies": "The equivalence uses the integral exponent interval stated on page nine and the ordinary relation between inclusive and strict bounds on natural numbers.",
+      "hypotheses": "The first parameter is at least one. For a natural offset, the strict Lean upper bound is equivalent to the inclusive integer endpoint one below that power of two.",
+      "nonvacuity": "Offset zero is admissible for every positive r. Each exponent is at least two and the leading term of the starting polynomial survives addition of one.",
+      "quantifiers": "The manuscript quantifies all integer pairs meeting the bounds. Both parameters are nonnegative under those bounds, so natural quantification covers every admissible pair.",
+      "scope_and_credit": "The family and the full interval are stated by Gallardo and Rahavandrainy in Conjecture 3.1 on page nine of the fixed first arXiv version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At offset zero the equality concerns the initial odd part and the earlier-index requirement is vacuous. The table for exponent sixteen records exactly one term.",
+      "clause": "first-hit-and-exact-length",
+      "conclusion": "The equality gives a hit at index j and the universal inequality excludes every earlier hit. Together they establish the exact length in the positive direction.",
+      "definitions": "Odd terms are numbered from zero at the source term with subscript one. Counting through the first occurrence of the constant one adds one to its index.",
+      "dependencies": "The equality and inequalities use the odd recursion. Corollary 2.9 describes its finite terminal sequence and the page-nine table confirms the counting convention.",
+      "hypotheses": "The orbit uses the specified starting power and the binary polynomial recurrence. An index in the second conjunct is earlier than the required hit.",
+      "nonvacuity": "For r equal to four and offset one the paper lists degrees twenty-eight and zero. A nonzero binary polynomial of degree zero is the constant one.",
+      "quantifiers": "For each allowed parameter pair the claim specifies a hit at its offset. It also quantifies over every natural index strictly before that offset.",
+      "scope_and_credit": "The exact length is Gallardo and Rahavandrainy’s Conjecture 3.1. Their termination theorem and examples supply context, while the exact formula remains a conjecture in that version.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "babbebfa3dab5c75d47a2b8429a4c141246571493d2c63355af0a75348f55fe7",
+  "repository": "lean4human/L4H-20261211-015905-982E-GallardoRahavandrainyExactCollatzPowerLengths",
+  "reviewer_operation": "site-review-oHhgTIiR4JniVYz3gT3J1W_jDxDrpFGP96Nq0FHxCrc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The four anchored clauses cover the field and multiplier, removal of both linear factors, the initial odd term and successor recurrence, the full integer parameter interval and starting power, and both parts of the first-hit condition. These are the definitions and requirements of Conjecture 3.1 on page nine as introduced on pages three and four. The source table counts the constant terminal term and includes the zero-offset case.",
+  "source_digest": "71f5027627fa91e1d62bf78101d557711204dc40c87e51ab4eb1fad8baa6e592",
+  "target_id": "proposition"
+}
