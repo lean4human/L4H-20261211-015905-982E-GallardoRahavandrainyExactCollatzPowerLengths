@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-015905-982E-GallardoRahavandrainyExactCollatzPowerLengths",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Work in $\\mathbb{F}_2[x]$ and set $M_1=x^2+x+1$. For a nonzero polynomial $S$, let $v_x(S)$ and $v_{x+1}(S)$ be the multiplicities of the factors $x$ and $x+1$. Its odd part is\n$$\n\\operatorname{odd}(S)=\\frac{S}{x^{v_x(S)}(x+1)^{v_{x+1}(S)}}.\n$$\nFor a nonzero starting polynomial $A$, put $A_0=A$ and $A_1=\\operatorname{odd}(A)$. For every $k\\ge 1$, set\n$$\nA_{2k}=1+M_1 A_{2k-1},\\qquad A_{2k+1}=\\operatorname{odd}(A_{2k}).\n$$\nThe length of the odd subsequence is the number of terms from $A_1$ through the first occurrence of $1$, including that occurrence.\n\nProve that for every pair of integers $r\\ge 1$ and $0\\le j\\le 2^{r-1}-1$, the odd subsequence starting from $A=M_1^{2^r-j}+1$ has length $j+1$.",
+          "title": "Gallardo–Rahavandrainy Conjecture 3.1 on exact binary polynomial Collatz lengths",
+          "value": "The conjecture determines the exact number of odd terms needed to reach one for every member of the power family. The exponent’s distance to the next power of two, allowing equality, determines the first hitting index."
+        },
+        "zh": {
+          "statement": "在 $\\mathbb{F}_2[x]$ 中令 $M_1=x^2+x+1$。对任意非零多项式 $S$，用 $v_x(S)$ 和 $v_{x+1}(S)$ 分别表示线性因子 $x$ 和 $x+1$ 的重数。定义 $S$ 的奇部为\n$$\n\\operatorname{odd}(S)=\\frac{S}{x^{v_x(S)}(x+1)^{v_{x+1}(S)}}.\n$$\n给定非零起始多项式 $A$，令 $A_0=A$，$A_1=\\operatorname{odd}(A)$。对每个 $k\\ge 1$，令\n$$\nA_{2k}=1+M_1 A_{2k-1},\\qquad A_{2k+1}=\\operatorname{odd}(A_{2k}).\n$$\n奇子序列的长度是从 $A_1$ 到首次出现 $1$ 为止的项数，计入该项。\n\n证明对任意整数 $r\\ge 1$ 和 $0\\le j\\le 2^{r-1}-1$，从 $A=M_1^{2^r-j}+1$ 出发的奇子序列恰有 $j+1$ 项。",
+          "title": "Gallardo–Rahavandrainy 关于二元多项式 Collatz 奇子序列确切长度的猜想 3.1",
+          "value": "该猜想给出这一幂族的每个多项式到达一所需的奇项数。指数与不小于它的最小二的幂之差，决定了首次到达常数多项式一的下标。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Luis H. Gallardo",
+          "Olivier Rahavandrainy"
+        ],
+        "locator": "Section 3.1, Conjecture 3.1, page 9. Section 1, pages 3–4, defines the recurrence, and the examples on page 9 specify the length convention.",
+        "path": "README.md",
+        "prior_credit": "Gallardo and Rahavandrainy prove eventual stabilization in Theorem 1.2 and describe the finite odd subsequence in Corollary 2.9. In Section 3.1 they compute the initial odd part for the power family and tabulate eight examples for the exact length conjecture.",
+        "revision": "d7d577677cce6d7c624a90643089f0024f168831",
+        "sha256": "71f5027627fa91e1d62bf78101d557711204dc40c87e51ab4eb1fad8baa6e592"
+      },
+      "state": "preparing",
+      "target_digest": "0aeaa1ce2c4e473bdcef5039c581fd838f49a67c676287dec99338fa65d04989"
+    }
+  }
 }
